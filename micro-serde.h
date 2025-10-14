@@ -154,8 +154,8 @@
 //     https://github.com/San7o/micro-headers
 //
 
-#ifndef _MICRO_SERDE_H_
-#define _MICRO_SERDE_H_
+#ifndef MICRO_SERDE
+#define MICRO_SERDE
 
 #define MICRO_SERDE_MAJOR 0
 #define MICRO_SERDE_MINOR 1
@@ -164,6 +164,14 @@
 extern "C" {
 #endif
 
+// Config: Prefix for all functions
+// For function inlining, set this to `static inline` and then define
+// the implementation in all the files
+#ifndef MICRO_SERDE_DEF
+  #define MICRO_SERDE_DEF extern
+#endif
+
+  
 //
 // Macros
 //
@@ -232,16 +240,18 @@ struct MicroSerdeDef {
 // Function definitions
 //
 
-int micro_serde_serialize(MicroSerdeDef *def,
-                          unsigned int field_count,
-                          const void* instance,
-                          char *out, unsigned int out_size);
+MICRO_SERDE_DEF int
+micro_serde_serialize(MicroSerdeDef *def,
+                      unsigned int field_count,
+                      const void* instance,
+                      char *out, unsigned int out_size);
 
-int micro_serde_deserialize(MicroSerdeDef *def,
-                            unsigned int field_count,
-                            void* instance,
-                            const char *input,
-                            unsigned int input_size);
+MICRO_SERDE_DEF int
+micro_serde_deserialize(MicroSerdeDef *def,
+                        unsigned int field_count,
+                        void* instance,
+                        const char *input,
+                        unsigned int input_size);
 
 //
 // Implementation
@@ -249,10 +259,11 @@ int micro_serde_deserialize(MicroSerdeDef *def,
 
 #ifdef MICRO_SERDE_IMPLEMENTATION
 
-int micro_serde_serialize(MicroSerdeDef *def,
-                          unsigned int field_count,
-                          const void* instance,
-                          char *out, unsigned int out_size)
+MICRO_SERDE_DEF int
+micro_serde_serialize(MicroSerdeDef *def,
+                      unsigned int field_count,
+                      const void* instance,
+                      char *out, unsigned int out_size)
 {
   if (!def) return MICRO_SERDE_ERROR_DEF_NULL;
   if (!instance || !out) return MICRO_SERDE_ERROR_ARG_NULL;
@@ -301,11 +312,12 @@ int micro_serde_serialize(MicroSerdeDef *def,
   return offset;
 }
 
-int micro_serde_deserialize(MicroSerdeDef *def,
-                            unsigned int field_count,
-                            void* instance,
-                            const char *input,
-                            unsigned int input_size)
+MICRO_SERDE_DEF int
+micro_serde_deserialize(MicroSerdeDef *def,
+                        unsigned int field_count,
+                        void* instance,
+                        const char *input,
+                        unsigned int input_size)
 {
   if (!def) return MICRO_SERDE_ERROR_DEF_NULL;
   if (!instance || !input) return MICRO_SERDE_ERROR_ARG_NULL;
@@ -360,4 +372,4 @@ int micro_serde_deserialize(MicroSerdeDef *def,
 }
 #endif
 
-#endif // _MICRO_SERDE_H_
+#endif // MICRO_SERDE
