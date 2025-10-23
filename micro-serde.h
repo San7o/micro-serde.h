@@ -188,14 +188,14 @@ extern "C" {
 
 #define MICRO_SERDE_FIELD_INT(struct_type, field_name)                  \
   { MICRO_SERDE_INT, MICRO_SERDE_OFFSET_OF(struct_type, field_name),    \
-    sizeof(int) }
+    sizeof(int), 0 }
 
 #define MICRO_SERDE_FIELD_UINT(struct_type, field_name)               \
   { MICRO_SERDE_UINT, MICRO_SERDE_OFFSET_OF(struct_type, field_name), \
-      sizeof(unsigned int) }
+      sizeof(unsigned int), 0 }
 
 #define MICRO_SERDE_FIELD_STR(struct_type, field_name, max_len)         \
-  { MICRO_SERDE_STR, MICRO_SERDE_OFFSET_OF(struct_type, field_name), max_len }
+  { MICRO_SERDE_STR, MICRO_SERDE_OFFSET_OF(struct_type, field_name), max_len, 0 }
 
 #define MICRO_SERDE_FIELD_CUSTOM(custom_type, field_name, custom_def)   \
   { MICRO_SERDE_CUSTOM, MICRO_SERDE_OFFSET_OF(custom_type, field_name),    \
@@ -269,7 +269,7 @@ micro_serde_serialize(MicroSerdeDef *def,
   if (!instance || !out) return MICRO_SERDE_ERROR_ARG_NULL;
 
   unsigned int offset = 0;
-  for (int i = 0; i < field_count; ++i)
+  for (unsigned int i = 0; i < field_count; ++i)
   {
     switch(def[i].type)
     {
@@ -323,7 +323,7 @@ micro_serde_deserialize(MicroSerdeDef *def,
   if (!instance || !input) return MICRO_SERDE_ERROR_ARG_NULL;
 
   unsigned int offset = 0;
-  for (int i = 0; i < field_count; ++i)
+  for (unsigned int i = 0; i < field_count; ++i)
   {
     switch(def[i].type)
     {
